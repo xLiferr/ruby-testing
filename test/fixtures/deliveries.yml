@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  invoice: one
+  user: one
+  recipient_name: MyString
+  delivered_at: 2025-11-10 22:42:15
+
+two:
+  invoice: two
+  user: two
+  recipient_name: MyString
+  delivered_at: 2025-11-10 22:42:15

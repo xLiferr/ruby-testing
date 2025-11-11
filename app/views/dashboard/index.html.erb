@@ -1,0 +1,28 @@
+<h1>Bienvenido, <%= current_user.name %></h1>
+<p>Tu rol es: <strong><%= current_user.role.name %></strong></p>
+
+<p><%= link_to "Cerrar Sesión", destroy_user_session_path, data: { turbo_method: :delete } %></p>
+
+
+<%# ----- Aquí usamos Pundit ----- %>
+
+<% if policy(current_user).is_admin? %>
+  <div style="background-color: #f0f8ff; border: 1px solid #b0c4de; padding: 10px;">
+    <h2>Panel de Administrador</h2>
+    <p>Puedes ver esto porque eres Admin.</p>
+    <ul>
+      <li><%= link_to "Gestionar Clientes", clients_path %></li>
+      <li><%= link_to "Gestionar Direcciones", addresses_path %></li>
+      <li><%= link_to "Gestionar Boletas", invoices_path %></li>
+    </ul>
+    <p>Aquí pondremos los reportes totales.</p>
+  </div>
+<% end %>
+
+<% if policy(current_user).is_repartidor? %>
+  <div style="background-color: #f0fff0; border: 1px solid #90ee90; padding: 10px;">
+    <h2>Panel de Repartidor</h2>
+    <p>Puedes ver esto porque eres Repartidor.</p>
+    <p>Aquí pondremos tu lista de entregas pendientes.</p>
+  </div>
+<% end %>

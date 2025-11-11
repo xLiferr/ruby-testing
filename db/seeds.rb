@@ -7,3 +7,8 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+puts "Creando roles..."
+Role.create!(name: "admin")
+Role.create!(name: "repartidor")
+Role.create!(name: "supervisor")
+puts "Roles creados!"
