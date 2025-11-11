@@ -14,10 +14,10 @@ class ApplicationController < ActionController::Base
 
   def configure_permitted_parameters
     # Para el formulario de registro (sign_up)
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:name])
-    
+    devise_parameter_sanitizer.permit(:sign_up, keys: [ :name ])
+
     # Para editar la cuenta (account_update)
-    devise_parameter_sanitizer.permit(:account_update, keys: [:name])
+    devise_parameter_sanitizer.permit(:account_update, keys: [ :name ])
   end
 
   private
@@ -29,5 +29,4 @@ class ApplicationController < ActionController::Base
       redirect_to authenticated_root_path # Lo envía de vuelta al Dashboard
     end
   end
-
 end

@@ -7,7 +7,7 @@ class ApplicationPolicy
     @user = user
     @record = record
   end
-  
+
   def is_admin?
     # user.role.name == 'admin' es más legible
     user.present? && user.role.name == 'admin'
