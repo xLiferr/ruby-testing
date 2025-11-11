@@ -10,11 +10,11 @@ class ApplicationPolicy
 
   def is_admin?
     # user.role.name == 'admin' es más legible
-    user.present? && user.role.name == 'admin'
+    user.present? && user.role.name == "admin"
   end
 
   def is_repartidor?
-    user.present? && user.role.name == 'repartidor'
+    user.present? && user.role.name == "repartidor"
   end
 
   def index?
