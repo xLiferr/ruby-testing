@@ -1,16 +1,16 @@
 <div id="<%= dom_id address %>">
   <div>
-    <strong>Region:</strong>
-    <%= address.region %>
-  </div>
-
-  <div>
     <strong>Comuna:</strong>
-    <%= address.comuna %>
+    <%= address.comuna&.name %>
   </div>
 
   <div>
-    <strong>Conjunto residencial:</strong>
+    <strong>Región:</strong>
+    <%= address.comuna&.region&.name %>
+  </div>
+
+  <div>
+    <strong>Dirección (Calle y Número):</strong>
     <%= address.conjunto_residencial %>
   </div>
 

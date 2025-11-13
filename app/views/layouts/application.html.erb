@@ -17,13 +17,48 @@
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
-
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <%= yield %>
+
+    <%# --- Barra de Navegación (con el estilo oscuro) --- %>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="/">Gestor de Entregas</a>
+
+        <%# Esto mostrará el email y el botón de logout %>
+        <% if user_signed_in? %>
+          <span class="navbar-text me-3">
+            Logueado como: <%= current_user.email %>
+          </span>
+          <%= button_to "Cerrar Sesión", destroy_user_session_path,
+                        method: :delete,
+                        class: "btn btn-outline-success" %>
+        <% end %>
+      </div>
+    </nav>
+
+    <%# --- Contenedor Principal --- %>
+    <main class="container mt-4">
+
+      <%# --- Alertas de Bootstrap --- %>
+      <% if notice %>
+        <div class="alert alert-info" role="alert">
+          <%= notice %>
+        </div>
+      <% end %>
+      <% if alert %>
+        <div class="alert alert-danger" role="alert">
+          <%= alert %>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+
   </body>
 </html>

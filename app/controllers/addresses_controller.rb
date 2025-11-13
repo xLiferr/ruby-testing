@@ -14,10 +14,21 @@ class AddressesController < ApplicationController
   # GET /addresses/new
   def new
     @address = Address.new
+    @regions = Region.order(:name)
+    @comunas_by_region = Comuna.order(:name).group_by(&:region_id).transform_values do |comunas|
+      comunas.map { |c| { id: c.id, name: c.name } }
+    end
+    @comunas_for_select = []
   end
 
   # GET /addresses/1/edit
   def edit
+    # --- AÑADE ESTAS LÍNEAS ---
+    @regions = Region.order(:name)
+    @comunas_by_region = Comuna.order(:name).group_by(&:region_id).transform_values do |comunas|
+      comunas.map { |c| { id: c.id, name: c.name } }
+    end
+    @comunas_for_select = @address.comuna&.region&.comunas&.order(:name) || []
   end
 
   # POST /addresses or /addresses.json
@@ -29,6 +40,9 @@ class AddressesController < ApplicationController
         format.html { redirect_to @address, notice: "Address was successfully created." }
         format.json { render :show, status: :created, location: @address }
       else
+        @regions = Region.order(:name)
+        @comunas_by_region = Comuna.order(:name).group_by(&:region_id).transform_values { |comunas| comunas.map { |c| { id: c.id, name: c.name } } }
+        @comunas_for_select = []
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @address.errors, status: :unprocessable_entity }
       end
@@ -42,6 +56,9 @@ class AddressesController < ApplicationController
         format.html { redirect_to @address, notice: "Address was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @address }
       else
+        @regions = Region.order(:name)
+        @comunas_by_region = Comuna.order(:name).group_by(&:region_id).transform_values { |comunas| comunas.map { |c| { id: c.id, name: c.name } } }
+        @comunas_for_select = @address.comuna&.region&.comunas&.order(:name) || []
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @address.errors, status: :unprocessable_entity }
       end

@@ -1,28 +1,114 @@
-<h1>Bienvenido, <%= current_user.name %></h1>
-<p>Tu rol es: <strong><%= current_user.role.name %></strong></p>
+<%# El saludo y el rol quedan mejor como un subtítulo de la página %>
+<h1>Dashboard</h1>
+<p class="lead" style="color: #<%= @muted_text || '9AA0A6' %>;">Tu rol: <strong><%= current_user.role.name %></strong></p>
+<%# El enlace de "Cerrar Sesión" ya está en la barra de navegación, así que lo quitamos de aquí %>
 
-<p><%= link_to "Cerrar Sesión", destroy_user_session_path, data: { turbo_method: :delete } %></p>
 
-
-<%# ----- Aquí usamos Pundit ----- %>
-
+<%# ----- Pundit (Admin) ----- %>
 <% if policy(current_user).is_admin? %>
-  <div style="background-color: #f0f8ff; border: 1px solid #b0c4de; padding: 10px;">
-    <h2>Panel de Administrador</h2>
-    <p>Puedes ver esto porque eres Admin.</p>
-    <ul>
-      <li><%= link_to "Gestionar Clientes", clients_path %></li>
-      <li><%= link_to "Gestionar Direcciones", addresses_path %></li>
-      <li><%= link_to "Gestionar Boletas", invoices_path %></li>
-    </ul>
-    <p>Aquí pondremos los reportes totales.</p>
-  </div>
+  
+  <%# --- Panel de Admin (Bootstrap Card) --- %>
+  <div class="card mb-3">
+    <div class="card-header"> <%# Esta clase la estilizamos en SASS %>
+      <h2>Panel de Administrador</h2>
+    </div>
+    <div class="card-body">
+      
+      <%# --- Bootstrap Grid (reemplaza a los 'float') --- %>
+      <div class="row">
+        
+        <%# --- Columna de Gestión --- %>
+        <div class="col-md-6">
+          <h3>Gestión de Datos</h3>
+          <ul class="list-group">
+            <%# Usamos 'list-group-item' para que se vea bien en modo oscuro %>
+            <li class="list-group-item"><%= link_to "Gestionar Clientes", clients_path %></li>
+            <li class="list-group-item"><%= link_to "Gestionar Direcciones", addresses_path %></li>
+            <li class="list-group-item"><%= link_to "Gestionar Boletas", invoices_path %></li>
+          </ul>
+        </div>
+
+        <%# --- Columna de Reportes --- %>
+        <div class="col-md-6">
+          <h3>Reportería Rápida</h3>
+          <p>
+            <strong>Entregadas:</strong> <%= @total_entregadas %><br>
+            <strong>Pendientes:</strong> <%= @total_pendientes %>
+          </p>
+
+          <h4>Rendimiento de Repartidores</h4>
+          <ul class="list-unstyled"> <%# 'list-unstyled' quita los puntos de la lista %>
+            <% @repartidor_performance.each do |name, count| %>
+              <li><strong><%= name %>:</strong> <%= count %> entregas</li>
+            <% end %>
+            <% if @repartidor_performance.empty? %>
+              <li style="color: #<%= @muted_text || '9AA0A6' %>;">Aún no hay entregas registradas.</li>
+            <% end %>
+          </ul>
+          
+          <h4>Últimas 5 Entregas</h4>
+          <ul class="list-unstyled">
+            <% @recent_deliveries.each do |delivery| %>
+              <li>
+                <%= delivery.user.name %> entregó boleta 
+                #<%= delivery.invoice.id %> el 
+                <%= delivery.delivered_at.strftime("%d/%m/%Y a las %H:%M") %>
+              </li>
+            <% end %>
+            <% if @recent_deliveries.empty? %>
+              <li style="color: #<%= @muted_text || '9AA0A6' %>;">Aún no hay entregas registradas.</li>
+            <% end %>
+          </ul>
+        </div>
+        
+      </div> <%# Cierre de .row %>
+    </div> <%# Cierre de .card-body %>
+  </div> <%# Cierre de .card %>
+
 <% end %>
 
+
+<%# ----- Pundit (Repartidor) ----- %>
 <% if policy(current_user).is_repartidor? %>
-  <div style="background-color: #f0fff0; border: 1px solid #90ee90; padding: 10px;">
-    <h2>Panel de Repartidor</h2>
-    <p>Puedes ver esto porque eres Repartidor.</p>
-    <p>Aquí pondremos tu lista de entregas pendientes.</p>
-  </div>
+
+  <%# --- Panel de Repartidor (Bootstrap Card) --- %>
+  <div class="card mb-3">
+    <div class="card-header"> <%# Esta clase la estilizamos en SASS %>
+      <h2>Panel de Repartidor: Mis Entregas Pendientes</h2>
+    </div>
+    <div class="card-body">
+      <% if @pending_invoices.present? && @pending_invoices.any? %>
+        <div id="pending_invoices">
+          <% @pending_invoices.each do |invoice| %>
+            
+            <%# --- Cada boleta es una "sub-card" para mejor separación --- %>
+            <div class="card mb-3" id="<%= dom_id(invoice) %>">
+              <div class="card-body">
+                <p>
+                  <strong>Cliente:</strong> <%= invoice.client.name %><br>
+                  <strong>Dirección:</strong> 
+                  <%= invoice.address.conjunto_residencial %> 
+                  (<%= invoice.address.detalle %>), 
+                  <%= invoice.address.comuna&.name %>, 
+                  <%= invoice.address.comuna&.region&.name %>
+                </p>
+                <p>
+                  <strong>Monto a Cobrar:</strong> $<%= invoice.monto.to_i %><br>
+                  <strong>Fecha Vencimiento:</strong> <%= invoice.fecha_vencimiento %>
+                </p>
+                
+                <%# --- BOTÓN con la clase 'btn btn-success' (usará tu color verde) --- %>
+                <%= link_to "Registrar Entrega", 
+                            new_invoice_delivery_path(invoice), 
+                            class: "btn btn-success" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <p style="color: #<%= @muted_text || '9AA0A6' %>;">¡Excelente! No tienes ninguna entrega pendiente.</p>
+      <% end %>
+    </div> <%# Cierre de .card-body %>
+  </div> <%# Cierre de .card %>
+
 <% end %>

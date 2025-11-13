@@ -1,0 +1,55 @@
+/* app/assets/stylesheets/application.scss */
+
+/* --- 1. Definición de tu Paleta (DMarket/Dark Mode) --- */
+$dark-bg:       #1E2024;
+$container-bg:  #2A2D31;
+$bright-green:  #2EBA75;
+$light-text:    #F0F0F0;
+$muted-text:    #9AA0A6;
+$border-color:  #3D4044;
+
+/* --- 2. Mapeo de Colores de Bootstrap --- */
+$primary:       $bright-green;
+$success:       $bright-green;
+$body-bg:       $dark-bg;
+$body-color:    $light-text;
+$link-color:    $bright-green;
+$link-hover-color: lighten($bright-green, 10%);
+
+// Configurar los fondos y bordes de las "tarjetas" (cards)
+$card-bg:       $container-bg;
+$card-border-color: $border-color;
+$card-color:    $light-text;
+
+// Configurar la barra de navegación (navbar)
+$navbar-dark-color:         $muted-text;
+$navbar-dark-hover-color:   $light-text;
+$navbar-dark-active-color:  $light-text;
+$navbar-dark-brand-color:   $light-text;
+
+/* --- 3. Configurar la Fuente (Poppins) --- */
+$font-family-sans-serif: 'Poppins', sans-serif;
+
+/* --- 4. Importar Bootstrap (SIEMPRE AL FINAL) --- */
+@import "bootstrap";
+
+/* --- 5. Estilos Adicionales (Overrides) --- */
+
+// Forzar el fondo de la barra de navegación
+.navbar {
+  background-color: $container-bg !important;
+}
+
+// Hacer los títulos un poco más brillantes
+h1, h2, h3, h4, h5, h6 {
+  color: #ffffff;
+}
+
+// Estilizar los encabezados de los paneles
+.card-header {
+  // Quitamos el color de fondo de Bootstrap
+  background-color: transparent !important;
+  border-bottom: 1px solid $border-color;
+  // Hacemos el título del panel verde
+  color: $bright-green !important; 
+}

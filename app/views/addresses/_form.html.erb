@@ -11,18 +11,28 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :region, style: "display: block" %>
-    <%= form.text_field :region %>
+  <div> 
+    <%= label_tag :region, "Región" %>
+    <%= select_tag :region, 
+                   options_from_collection_for_select(@regions, :id, :name, @address.comuna&.region_id), 
+                   { 
+                     prompt: "Seleccione una región",
+                     id: "address_region_select"  # <-- ¡Aquí está la magia!
+                   } 
+    %>
   </div>
 
   <div>
-    <%= form.label :comuna, style: "display: block" %>
-    <%= form.text_field :comuna %>
+    <%= form.label :comuna_id, "Comuna" %>
+    <%= form.collection_select :comuna_id, 
+                             @comunas_for_select,
+                             :id, :name, 
+                             { prompt: "Seleccione una región primero" },
+                             { id: "address_comuna_select" } %>
   </div>
 
   <div>
-    <%= form.label :conjunto_residencial, style: "display: block" %>
+    <%= form.label :conjunto_residencial, "Dirección (Calle y Número)", style: "display: block" %>
     <%= form.text_field :conjunto_residencial %>
   </div>
 
@@ -32,11 +42,41 @@
   </div>
 
   <div>
-    <%= form.label :client_id, style: "display: block" %>
-    <%= form.text_field :client_id %>
+    <%= form.label :client_id, "Cliente" %>
+    <%= form.collection_select :client_id, Client.all, :id, :name, { prompt: "Selecciona un cliente" } %>
   </div>
 
   <div>
     <%= form.submit %>
   </div>
 <% end %>
+
+<script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function() {
+    
+    const comunasByRegion = <%= @comunas_by_region.to_json.html_safe %>;
+
+    const regionSelect = document.getElementById("address_region_select");
+    const comunaSelect = document.getElementById("address_comuna_select");
+
+    function updateComunas() {
+      const selectedRegionId = regionSelect.value;
+      
+      comunaSelect.innerHTML = "";
+      comunaSelect.innerHTML = ""; 
+
+      const comunas = comunasByRegion[selectedRegionId] || [];
+
+      if (comunas.length > 0) {
+        comunaSelect.add(new Option("Seleccione una comuna", ""));
+        
+        comunas.forEach(function(comuna) {
+          comunaSelect.add(new Option(comuna.name, comuna.id));
+        });
+      } else {
+        comunaSelect.add(new Option("Seleccione una región primero", ""));
+      }
+    }
+    regionSelect.addEventListener("change", updateComunas);
+  });
+</script>

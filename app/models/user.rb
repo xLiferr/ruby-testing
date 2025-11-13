@@ -5,6 +5,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
   belongs_to :role
   has_many :deliveries
+  has_many :invoices
 
   before_validation :assign_default_role, on: :create
 

@@ -65,7 +65,8 @@ class InvoicesController < ApplicationController
     end
 
     # Only allow a list of trusted parameters through.
-    def invoice_params
-      params.expect(invoice: [ :client_id, :address_id, :monto, :fecha_vencimiento, :status ])
-    end
+  def invoice_params
+    # Asegúrate de que :user_id esté en esta lista
+    params.require(:invoice).permit(:client_id, :address_id, :monto, :fecha_vencimiento, :status, :user_id)
+  end
 end

@@ -10,19 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_11_021228) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_13_030815) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "addresses", force: :cascade do |t|
     t.bigint "client_id", null: false
-    t.string "comuna"
+    t.bigint "comuna_id"
     t.string "conjunto_residencial"
     t.datetime "created_at", null: false
     t.string "detalle"
-    t.string "region"
     t.datetime "updated_at", null: false
     t.index ["client_id"], name: "index_addresses_on_client_id"
+    t.index ["comuna_id"], name: "index_addresses_on_comuna_id"
   end
 
   create_table "clients", force: :cascade do |t|
@@ -30,6 +30,14 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_11_021228) do
     t.string "name"
     t.string "rut"
     t.datetime "updated_at", null: false
+  end
+
+  create_table "comunas", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.bigint "region_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["region_id"], name: "index_comunas_on_region_id"
   end
 
   create_table "deliveries", force: :cascade do |t|
@@ -51,8 +59,16 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_11_021228) do
     t.decimal "monto"
     t.string "status", default: "pendiente"
     t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
     t.index ["address_id"], name: "index_invoices_on_address_id"
     t.index ["client_id"], name: "index_invoices_on_client_id"
+    t.index ["user_id"], name: "index_invoices_on_user_id"
+  end
+
+  create_table "regions", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.datetime "updated_at", null: false
   end
 
   create_table "roles", force: :cascade do |t|
@@ -77,9 +93,12 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_11_021228) do
   end
 
   add_foreign_key "addresses", "clients"
+  add_foreign_key "addresses", "comunas"
+  add_foreign_key "comunas", "regions"
   add_foreign_key "deliveries", "invoices"
   add_foreign_key "deliveries", "users"
   add_foreign_key "invoices", "addresses"
   add_foreign_key "invoices", "clients"
+  add_foreign_key "invoices", "users"
   add_foreign_key "users", "roles"
 end

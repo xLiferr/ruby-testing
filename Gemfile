@@ -67,3 +67,6 @@ end
 
 gem "devise"
 gem "pundit"
+
+gem "bootstrap", "~> 5.3.3"
+gem "sassc-rails"

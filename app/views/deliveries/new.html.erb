@@ -1,0 +1,30 @@
+<h1>Registrar Entrega de Boleta</h1>
+
+<p>
+  Estás registrando la entrega para:
+  <br>
+  <strong>Cliente:</strong> <%= @invoice.client.name %>
+  <br>
+  <strong>Dirección:</strong> <%= @invoice.address.conjunto_residencial %>, <%= @invoice.address.comuna&.name %>
+</p>
+
+<hr>
+
+<%# 
+  El formulario usará la ruta anidada:
+  /invoices/:invoice_id/deliveries 
+%>
+<%= form_with(model: [@invoice, @delivery], local: true) do |form| %>
+
+  <div class="field">
+    <%= form.label :recipient_name, "¿Quién recibió el documento?" %>
+    <%= form.text_field :recipient_name, required: true %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit "Confirmar Entrega" %>
+  </div>
+<% end %>
+
+<br>
+<%= link_to "Cancelar", authenticated_root_path %>

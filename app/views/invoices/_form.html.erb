@@ -32,6 +32,19 @@
   </div>
 
   <div>
+    <%= form.label :user_id, "Asignar a Repartidor" %>
+    <%# 
+      Esto busca todos los usuarios cuyo rol sea 'repartidor', 
+      crea un array de [Nombre, ID] y lo usa para el select.
+    %>
+    <%= form.collection_select :user_id, 
+                              User.joins(:role).where(roles: { name: "repartidor" }), 
+                              :id, 
+                              :name, 
+                              { prompt: "Seleccione un repartidor" } %>
+  </div>
+  
+  <div>
     <%= form.label :status, style: "display: block" %>
     <%= form.text_field :status %>
   </div>
