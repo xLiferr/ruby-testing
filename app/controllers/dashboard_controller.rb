@@ -5,7 +5,7 @@ class DashboardController < ApplicationController
                                       .includes(client: {}, address: { comuna: :region })
                                       .order(created_at: :desc)
                                       
-    elsif current_user.role.name == "admin"
+    elsif ["admin", "supervisor"].include?(current_user.role.name)
       # --- AÑADE ESTA LÓGICA DE REPORTES ---
       @total_entregadas = Invoice.where(status: "entregada").count
       @total_pendientes = Invoice.where(status: "pendiente").count

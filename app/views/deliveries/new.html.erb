@@ -21,6 +21,11 @@
     <%= form.text_field :recipient_name, required: true %>
   </div>
 
+  <div class="mb-3">
+    <%= form.label :recipient_rut, "RUT de quien recibe (Opcional)", class: "form-label" %>
+    <%= form.text_field :recipient_rut, class: "form-control" %>
+  </div>
+
   <div class="actions">
     <%= form.submit "Confirmar Entrega" %>
   </div>

@@ -17,6 +17,10 @@ class ApplicationPolicy
     user.present? && user.role.name == "repartidor"
   end
 
+  def is_supervisor?
+    user.present? && user.role.name == 'supervisor'
+  end
+
   def index?
     false
   end

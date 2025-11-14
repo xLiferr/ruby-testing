@@ -3,8 +3,13 @@
 <%= render @invoice %>
 
 <div>
-  <%= link_to "Edit this invoice", edit_invoice_path(@invoice) %> |
+  <% if policy(@invoice).edit? %>
+    <%= link_to "Edit this invoice", edit_invoice_path(@invoice) %> |
+  <% end %>
+
   <%= link_to "Back to invoices", invoices_path %>
 
-  <%= button_to "Destroy this invoice", @invoice, method: :delete %>
+  <% if policy(@invoice).destroy? %>
+    <%= button_to "Destroy this invoice", @invoice, method: :delete %>
+  <% end %>
 </div>

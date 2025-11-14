@@ -5,67 +5,70 @@
 
 
 <%# ----- Pundit (Admin) ----- %>
+<%# --- PANELES DE ADMIN Y SUPERVISOR --- %>
+
 <% if policy(current_user).is_admin? %>
-  
-  <%# --- Panel de Admin (Bootstrap Card) --- %>
-  <div class="card mb-3">
-    <div class="card-header"> <%# Esta clase la estilizamos en SASS %>
-      <h2>Panel de Administrador</h2>
-    </div>
-    <div class="card-body">
-      
-      <%# --- Bootstrap Grid (reemplaza a los 'float') --- %>
-      <div class="row">
-        
-        <%# --- Columna de Gestión --- %>
-        <div class="col-md-6">
+  <%# MODO ADMIN: Muestra Gestión y Reportes, uno al lado del otro %>
+  <div class="row">
+    
+    <div class="col-md-6">
+      <%# Panel de Gestión %>
+      <div class="card mb-3">
+        <div class="card-header"><h2>Panel de Administrador</h2></div>
+        <div class="card-body">
           <h3>Gestión de Datos</h3>
           <ul class="list-group">
-            <%# Usamos 'list-group-item' para que se vea bien en modo oscuro %>
             <li class="list-group-item"><%= link_to "Gestionar Clientes", clients_path %></li>
             <li class="list-group-item"><%= link_to "Gestionar Direcciones", addresses_path %></li>
             <li class="list-group-item"><%= link_to "Gestionar Boletas", invoices_path %></li>
           </ul>
         </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6">
+      <%# Panel de Reportería %>
+      <div class="card mb-3">
+        <div class="card-header"><h2>Panel de Reportería</h2></div>
+        <div class="card-body">
+          <%= render 'dashboard/reporting_panel' %>
+        </div>
+      </div>
+    </div>
+    
+  </div>
 
-        <%# --- Columna de Reportes --- %>
-        <div class="col-md-6">
-          <h3>Reportería Rápida</h3>
-          <p>
-            <strong>Entregadas:</strong> <%= @total_entregadas %><br>
-            <strong>Pendientes:</strong> <%= @total_pendientes %>
-          </p>
-
-          <h4>Rendimiento de Repartidores</h4>
-          <ul class="list-unstyled"> <%# 'list-unstyled' quita los puntos de la lista %>
-            <% @repartidor_performance.each do |name, count| %>
-              <li><strong><%= name %>:</strong> <%= count %> entregas</li>
-            <% end %>
-            <% if @repartidor_performance.empty? %>
-              <li style="color: #<%= @muted_text || '9AA0A6' %>;">Aún no hay entregas registradas.</li>
-            <% end %>
-          </ul>
-          
-          <h4>Últimas 5 Entregas</h4>
-          <ul class="list-unstyled">
-            <% @recent_deliveries.each do |delivery| %>
-              <li>
-                <%= delivery.user.name %> entregó boleta 
-                #<%= delivery.invoice.id %> el 
-                <%= delivery.delivered_at.strftime("%d/%m/%Y a las %H:%M") %>
-              </li>
-            <% end %>
-            <% if @recent_deliveries.empty? %>
-              <li style="color: #<%= @muted_text || '9AA0A6' %>;">Aún no hay entregas registradas.</li>
-            <% end %>
+<% elsif policy(current_user).is_supervisor? %>
+  <%# MODO SUPERVISOR: Muestra Gestión de Boletas Y Reportes %>
+  <div class="row">
+    
+    <div class="col-md-6">
+      <%# Panel de Gestión de Boletas %>
+      <div class="card mb-3">
+        <div class="card-header"><h2>Gestión de Boletas</h2></div>
+        <div class="card-body">
+          <p>Reasignar boletas a repartidores.</p>
+          <ul class="list-group">
+            <li class="list-group-item"><%= link_to "Gestionar Boletas", invoices_path %></li>
           </ul>
         </div>
-        
-      </div> <%# Cierre de .row %>
-    </div> <%# Cierre de .card-body %>
-  </div> <%# Cierre de .card %>
-
+      </div>
+    </div>
+    
+    <div class="col-md-6">
+      <%# Panel de Reportería %>
+      <div class="card mb-3">
+        <div class="card-header"><h2>Panel de Reportería</h2></div>
+        <div class="card-body">
+          <%= render 'dashboard/reporting_panel' %>
+        </div>
+      </div>
+    </div>
+    
+  </div>
 <% end %>
+
+<%# --- FIN PANELES ADMIN/SUPERVISOR --- %>
 
 
 <%# ----- Pundit (Repartidor) ----- %>

@@ -1,5 +1,5 @@
 class InvoicesController < ApplicationController
-  before_action :authorize_admin!
+  #before_action :authorize_admin!
   before_action :set_invoice, only: %i[ show edit update destroy ]
 
   # GET /invoices or /invoices.json
@@ -9,21 +9,24 @@ class InvoicesController < ApplicationController
 
   # GET /invoices/1 or /invoices/1.json
   def show
+    authorize @invoice
   end
 
   # GET /invoices/new
   def new
     @invoice = Invoice.new
+    authorize @invoice
   end
 
   # GET /invoices/1/edit
   def edit
+    authorize @invoice
   end
 
   # POST /invoices or /invoices.json
   def create
     @invoice = Invoice.new(invoice_params)
-
+    authorize @invoice
     respond_to do |format|
       if @invoice.save
         format.html { redirect_to @invoice, notice: "Invoice was successfully created." }
@@ -37,6 +40,7 @@ class InvoicesController < ApplicationController
 
   # PATCH/PUT /invoices/1 or /invoices/1.json
   def update
+    authorize @invoice
     respond_to do |format|
       if @invoice.update(invoice_params)
         format.html { redirect_to @invoice, notice: "Invoice was successfully updated.", status: :see_other }
@@ -50,8 +54,8 @@ class InvoicesController < ApplicationController
 
   # DELETE /invoices/1 or /invoices/1.json
   def destroy
+    authorize @invoice
     @invoice.destroy!
-
     respond_to do |format|
       format.html { redirect_to invoices_path, notice: "Invoice was successfully destroyed.", status: :see_other }
       format.json { head :no_content }

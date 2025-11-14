@@ -38,7 +38,7 @@ class DeliveriesController < ApplicationController
   
   def delivery_params
     # Solo permitimos el campo que viene del formulario
-    params.require(:delivery).permit(:recipient_name)
+    params.require(:delivery).permit(:recipient_name, :recipient_rut)
   end
   
   def authorize_repartidor!

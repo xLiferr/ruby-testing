@@ -53,3 +53,118 @@ h1, h2, h3, h4, h5, h6 {
   // Hacemos el título del panel verde
   color: $bright-green !important; 
 }
+
+/* --- 5. Estilos Adicionales (Overrides) --- */
+
+// ... (tus reglas existentes para .navbar, h1-h6, .card-header) ...
+
+/* Estilos para los formularios de autenticación (Login/Sign Up) */
+.devise-form-container {
+  max-width: 400px; /* Ancho máximo para el formulario */
+  margin: 50px auto; /* Centra el div horizontalmente y le da margen superior */
+  padding: 30px;
+  background-color: $container-bg; /* Usa tu color de fondo para contenedores */
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Sombra sutil */
+  color: $light-text; /* El texto dentro del contenedor */
+
+  h2 {
+    color: $light-text; // Asegura que el título sea claro
+    margin-bottom: 25px;
+    text-align: center;
+  }
+
+  .form-control { // Campo de texto
+    background-color: $dark-bg; // Fondo del input más oscuro
+    border: 1px solid $border-color;
+    color: $light-text; // Color del texto del input
+    &:focus {
+      border-color: lighten($bright-green, 15%); // Borde verde al enfocar
+      box-shadow: 0 0 0 0.25rem rgba(lighten($bright-green, 15%), .25);
+      background-color: $dark-bg;
+      color: $light-text;
+    }
+  }
+
+  .btn { // Botones
+    width: 100%; // Botón ocupa todo el ancho
+    margin-top: 20px;
+    background-color: $bright-green; // Fondo verde brillante
+    border-color: $bright-green;
+    color: $dark-bg; // Texto oscuro en el botón
+    &:hover {
+      background-color: lighten($bright-green, 10%);
+      border-color: lighten($bright-green, 10%);
+    }
+  }
+
+  .form-check { // Checkbox "Remember me"
+    color: $light-text;
+    margin-top: 15px;
+  }
+
+  .links {
+    margin-top: 20px;
+    text-align: center;
+    a {
+      color: $bright-green; // Enlaces verdes
+      &:hover {
+        color: lighten($bright-green, 10%);
+      }
+    }
+  }
+}
+
+/* Estilo para las "cards" individuales de la lista (como los items de DMarket) */
+.data-item-card {
+  background-color: $container-bg; // Tu gris más claro para contenedores
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px; // Espacio entre las tarjetas
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); // Sombra sutil
+  transition: all 0.2s ease-in-out; // Transición suave al pasar el ratón
+
+  &:hover {
+    //transform: translateY(-3px); // Efecto "levantar" al pasar el ratón
+    border-color: $bright-green;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  h3, h4 {
+    color: $light-text; // Asegura que los títulos internos sean claros
+    margin-bottom: 5px;
+  }
+
+  p {
+    color: $muted-text; // El texto normal será más tenue
+    margin-bottom: 3px;
+  }
+
+  strong {
+    color: $light-text; // Las etiquetas 'strong' destacarán
+  }
+
+  .btn {
+    margin-top: 10px; // Espacio para botones dentro de la tarjeta
+  }
+}
+
+/* Estilo para el contenedor con scroll */
+.scrollable-content {
+  max-height: 70vh; /* Altura máxima del 70% del viewport */
+  overflow-y: auto; /* Habilita el scroll vertical */
+  padding-right: 15px; /* Espacio para la barra de scroll */
+  /* Estilo personalizado de la barra de scroll para temas oscuros */
+  &::-webkit-scrollbar {
+    width: 8px;
+    background-color: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: #555; /* Color del "pulgar" del scroll */
+    border-radius: 10px;
+    &:hover {
+      background-color: #777;
+    }
+  }
+}

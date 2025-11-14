@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_13_030815) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_14_140813) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -45,6 +45,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_13_030815) do
     t.datetime "delivered_at"
     t.bigint "invoice_id", null: false
     t.string "recipient_name"
+    t.string "recipient_rut"
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
     t.index ["invoice_id"], name: "index_deliveries_on_invoice_id"

@@ -1,22 +1,45 @@
-<p style="color: green"><%= notice %></p>
+<%# Título y botones de acción %>
+<div class="row align-items-center mb-4">
+  <div class="col-md-6">
+    <h1>Boletas</h1>
+  </div>
+  <div class="col-md-6 text-end">
+    <% if policy(Invoice.new).create? %>
+      <%= link_to "Crear Boleta", new_invoice_path, class: "btn btn-success me-2" %>
+    <% end %>
+    <%= link_to "Volver al Dashboard", dashboard_index_path, class: "btn btn-outline-secondary" %>
+  </div>
+</div>
 
-<% content_for :title, "Invoices" %>
-
-<h1>Invoices</h1>
-
-<div id="invoices">
+<%# Contenedor con scroll para la lista de boletas %>
+<div class="scrollable-content">
   <% @invoices.each do |invoice| %>
-    <%= render invoice %>
-    <p>
-      <%= link_to "Show this invoice", invoice %>
-    </p>
+    <div class="data-item-card">
+      <h3>Boleta #<%= invoice.id %></h3>
+      <p>
+        <strong>Cliente:</strong> <%= invoice.client&.name || "N/A" %><br>
+        <strong>Dirección:</strong> <%= invoice.address&.full_address || "N/A" %><br>
+        <strong>Asignado a:</strong> <%= invoice.user&.name || "N/A" %>
+      </p>
+      <p>
+        <strong>Monto:</strong> $<%= number_with_precision(invoice.monto, precision: 0, delimiter: ".") %><br>
+        <strong>Fecha Vencimiento:</strong> <%= l invoice.fecha_vencimiento, format: :long %><br>
+        <strong>Estado:</strong> 
+        <% if invoice.status == "entregada" %>
+          <span class="badge bg-success">Entregada</span>
+        <% else %>
+          <span class="badge bg-warning text-dark">Pendiente</span>
+        <% end %>
+      </p>
+      <%= link_to "Ver Boleta", invoice, class: "btn btn-sm btn-outline-success" %>
+    </div>
   <% end %>
 </div>
 
-<p>
-  <%= link_to "New invoice", new_invoice_path %>
-</p>
-
-<p>
-  <%= link_to "Volver al menu principal", authenticated_root_path %>
-</p>
+<%# Helper para una dirección completa en el modelo Address (si no lo tienes) %>
+<%# NOTA: Necesitarías añadir este método a tu modelo Address %>
+<%# class Address < ApplicationRecord %>
+<%#   def full_address %>
+<%#     "#{conjunto_residencial} (#{detalle}), #{comuna&.name}, #{comuna&.region&.name}" %>
+<%#   end %>
+<%# end %>

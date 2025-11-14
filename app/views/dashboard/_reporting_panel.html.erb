@@ -1,0 +1,29 @@
+<h3>Reportería Rápida</h3>
+<p>
+  <strong>Entregadas:</strong> <%= @total_entregadas %><br>
+  <strong>Pendientes:</strong> <%= @total_pendientes %>
+</p>
+
+<h4>Rendimiento de Repartidores</h4>
+<ul class="list-unstyled">
+  <% @repartidor_performance.each do |name, count| %>
+    <li><strong><%= name %>:</strong> <%= count %> entregas</li>
+  <% end %>
+  <% if @repartidor_performance.empty? %>
+    <li style="color: #<%= @muted_text || '9AA0A6' %>;">Aún no hay entregas registradas.</li>
+  <% end %>
+</ul>
+
+<h4>Últimas 5 Entregas</h4>
+<ul class="list-unstyled">
+  <% @recent_deliveries.each do |delivery| %>
+    <li>
+      <%= delivery.user.name %> entregó boleta 
+      #<%= delivery.invoice.id %> el 
+      <%= delivery.delivered_at.strftime("%d/%m/%Y a las %H:%M") %>
+    </li>
+  <% end %>
+  <% if @recent_deliveries.empty? %>
+    <li style="color: #<%= @muted_text || '9AA0A6' %>;">Aún no hay entregas registradas.</li>
+  <% end %>
+</ul>
